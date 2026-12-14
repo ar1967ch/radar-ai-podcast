@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Radar AI-Agent – Podcast</title>
+    <link>https://ar1967ch.github.io/radar-ai-podcast/</link>
+    <atom:link href="https://ar1967ch.github.io/radar-ai-podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>it</language>
+    <description>Versione audio della newsletter quotidiana Radar AI-Agent: agenti IA, uso pratico di Claude, ricerca e IA locale su Mac. Voce sintetica Piper (it_IT-paola-medium), generata automaticamente.</description>
+    <itunes:author>Colonnello Alessandro Rappazzo</itunes:author>
+    <itunes:owner><itunes:name>Colonnello Alessandro Rappazzo</itunes:name></itunes:owner>
+    <itunes:image href="https://ar1967ch.github.io/radar-ai-podcast/cover.jpg"/>
+    <itunes:category text="Technology"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:block>Yes</itunes:block>
+    <lastBuildDate>Mon, 14 Dec 2026 21:35:37 +0000</lastBuildDate>
+    <item>
+      <title>Puntata 0 – Prova del canale (14.12.2026)</title>
+      <description>Puntata di prova: come funziona il podcast del Radar AI-Agent.</description>
+      <itunes:summary>Puntata di prova: come funziona il podcast del Radar AI-Agent.</itunes:summary>
+      <enclosure url="https://ar1967ch.github.io/radar-ai-podcast/episodes/radar-ai-agent_2026-12-14.mp3" length="267955" type="audio/mpeg"/>
+      <guid isPermaLink="false">radar-ai-agent-2026-12-14</guid>
+      <pubDate>Mon, 14 Dec 2026 21:35:37 +0000</pubDate>
+      <itunes:duration>00:00:33</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
