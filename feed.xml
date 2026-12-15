@@ -12,7 +12,17 @@
     <itunes:category text="Technology"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
-    <lastBuildDate>Mon, 14 Dec 2026 21:35:37 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 08:14:00 +0000</lastBuildDate>
+    <item>
+      <title>Radar AI-Agent – 15.12.2026</title>
+      <description>OpenAI e Google lanciano agenti che lavorano sul computer o in sottofondo: in Svizzera non ancora disponibili, ma diventano il metro di paragone per Claude. In Claude Pro ora si possono spostare le chat esistenti nei progetti. Percorso IA locale, tappa 2: installare Ollama sul MacBook Air.</description>
+      <itunes:summary>OpenAI e Google lanciano agenti che lavorano sul computer o in sottofondo: in Svizzera non ancora disponibili, ma diventano il metro di paragone per Claude. In Claude Pro ora si possono spostare le chat esistenti nei progetti. Percorso IA locale, tappa 2: installare Ollama sul MacBook Air.</itunes:summary>
+      <enclosure url="https://ar1967ch.github.io/radar-ai-podcast/episodes/radar-ai-agent_2026-12-15.mp3" length="2534757" type="audio/mpeg"/>
+      <guid isPermaLink="false">radar-ai-agent-2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 08:14:00 +0000</pubDate>
+      <itunes:duration>00:05:17</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Puntata 0 – Prova del canale (14.12.2026)</title>
       <description>Puntata di prova: come funziona il podcast del Radar AI-Agent.</description>
