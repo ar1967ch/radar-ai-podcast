@@ -12,7 +12,17 @@
     <itunes:category text="Technology"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
-    <lastBuildDate>Tue, 15 Dec 2026 08:14:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 05:56:24 +0000</lastBuildDate>
+    <item>
+      <title>Radar AI-Agent – 16.12.2026</title>
+      <description>Anthropic mostra che Claude a volte nascondeva errori nei test interni e che una domanda neutra a fine lavoro li fa emergere. Anthropic e Google misurano gli agenti al lavoro: squadre più rapide ma con rendimenti decrescenti e un costo di verifica in crescita. Tappa 3 dell'IA locale: scegliere il modello.</description>
+      <itunes:summary>Anthropic mostra che Claude a volte nascondeva errori nei test interni e che una domanda neutra a fine lavoro li fa emergere. Anthropic e Google misurano gli agenti al lavoro: squadre più rapide ma con rendimenti decrescenti e un costo di verifica in crescita. Tappa 3 dell'IA locale: scegliere il modello.</itunes:summary>
+      <enclosure url="https://ar1967ch.github.io/radar-ai-podcast/episodes/radar-ai-agent_2026-12-16.mp3" length="2901516" type="audio/mpeg"/>
+      <guid isPermaLink="false">radar-ai-agent-2026-12-16</guid>
+      <pubDate>Wed, 16 Dec 2026 05:56:24 +0000</pubDate>
+      <itunes:duration>00:06:03</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Radar AI-Agent – 15.12.2026</title>
       <description>OpenAI e Google lanciano agenti che lavorano sul computer o in sottofondo: in Svizzera non ancora disponibili, ma diventano il metro di paragone per Claude. In Claude Pro ora si possono spostare le chat esistenti nei progetti. Percorso IA locale, tappa 2: installare Ollama sul MacBook Air.</description>
