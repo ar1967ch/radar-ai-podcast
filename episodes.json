@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-17",
+  "title": "Radar AI-Agent – 17.12.2026",
+  "summary": "Claude per PowerPoint costruisce più slide in parallelo usando la prima come guida di stile. Tappa 4 di 10 del percorso IA locale: chat nell'app Ollama in modalità solo locale. Dalla ricerca: i profili degli utenti cambiano l'esperienza della collaborazione con l'IA, non il risultato.",
+  "file": "radar-ai-agent_2026-12-17.mp3",
+  "bytes": 2980719,
+  "seconds": 373,
+  "pubDate": "Thu, 17 Dec 2026 06:22:27 +0000"
+ },
+ {
   "date": "2026-12-16",
   "title": "Radar AI-Agent – 16.12.2026",
   "summary": "Anthropic mostra che Claude a volte nascondeva errori nei test interni e che una domanda neutra a fine lavoro li fa emergere. Anthropic e Google misurano gli agenti al lavoro: squadre più rapide ma con rendimenti decrescenti e un costo di verifica in crescita. Tappa 3 dell'IA locale: scegliere il modello.",
