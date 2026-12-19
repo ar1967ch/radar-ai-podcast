@@ -12,7 +12,17 @@
     <itunes:category text="Technology"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
-    <lastBuildDate>Fri, 18 Dec 2026 06:26:12 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 05:55:26 +0000</lastBuildDate>
+    <item>
+      <title>Radar AI-Agent – 19.12.2026</title>
+      <description>Uno studio interno di OpenAI mostra che i ricercatori capiscono solo in parte le decisioni prese dai loro agenti. Meta rilascia Muse Glimmer 1.5, modello aperto per agenti in locale su Mac con 32 GB. Claude introduce un modulo sicuro per PIN e chiavi API e corregge su macOS un errore che poteva cancellare file.</description>
+      <itunes:summary>Uno studio interno di OpenAI mostra che i ricercatori capiscono solo in parte le decisioni prese dai loro agenti. Meta rilascia Muse Glimmer 1.5, modello aperto per agenti in locale su Mac con 32 GB. Claude introduce un modulo sicuro per PIN e chiavi API e corregge su macOS un errore che poteva cancellare file.</itunes:summary>
+      <enclosure url="https://ar1967ch.github.io/radar-ai-podcast/episodes/radar-ai-agent_2026-12-19.mp3" length="2330166" type="audio/mpeg"/>
+      <guid isPermaLink="false">radar-ai-agent-2026-12-19</guid>
+      <pubDate>Sat, 19 Dec 2026 05:55:26 +0000</pubDate>
+      <itunes:duration>00:04:51</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Radar AI-Agent – 18.12.2026</title>
       <description>Claude introduce quick write: dettatura in qualsiasi app del Mac e in 60 lingue. Con Claude Conjectures Anthropic mostra che il limite del lavoro con gli agenti è il giudizio umano. Percorso IA locale, tappa 5: i principi della RAG.</description>
