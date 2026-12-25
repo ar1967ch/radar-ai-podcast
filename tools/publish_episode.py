@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
-"""Radar AI-Agent Podcast: genera una puntata con Piper e aggiorna il feed RSS.
+"""Radar AI-Agent Podcast: genera una puntata e aggiorna il feed RSS.
 
-Uso:
+Voce abituale: Pocket TTS (Kyutai), modello italian_24l, voce «giovanni».
+  pip install "pocket-tts==4.0.1" "tokenizers<0.23"
   python3 tools/publish_episode.py --text testo.txt --date 2026-12-15 \
-      --title "Radar AI-Agent – 15.12.2026" --summary "Tre righe di sommario" \
-      --model /percorso/it_IT-paola-medium.onnx
+      --title "Radar AI-Agent – 15.12.2026" --summary "Tre righe di sommario"
+
+Voce di riserva: Piper, it_IT-paola-medium.
+  pip install piper-tts
+  ... stessi argomenti, più --engine piper --model /percorso/it_IT-paola-medium.onnx
+
+Con --only-audio file.mp3 genera solo l'audio, senza toccare il feed.
 
 Lo script va lanciato dalla radice del repository. Poi: git add, commit, push.
 """
-import argparse, datetime as dt, email.utils, json, os, subprocess, sys, tempfile
+import argparse, datetime as dt, email.utils, json, os, re, subprocess, sys, tempfile
+from concurrent.futures import ProcessPoolExecutor
 from xml.sax.saxutils import escape
 
 BASE_URL = "https://ar1967ch.github.io/radar-ai-podcast"
@@ -19,23 +26,111 @@ SHOW = {
     "author": "Colonnello Alessandro Rappazzo",
     "description": ("Versione audio della newsletter quotidiana Radar AI-Agent: "
                     "agenti IA, uso pratico di Claude, ricerca e IA locale su Mac. "
-                    "Voce sintetica Piper (it_IT-paola-medium), generata automaticamente."),
+                    "Voce sintetica, generata automaticamente."),
     "language": "it",
 }
+
+
+# Scarica i modelli solo da huggingface.co e us.aws.cdn.hf.co, i domini consentiti.
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+
+POCKET_LANGUAGE = "italian_24l"
+POCKET_VOICE = "giovanni"
+PARAGRAPH_PAUSE = 0.85  # secondi tra un paragrafo e l'altro
+# Parole che la voce legge male, scritte come vanno pronunciate.
+PRONUNCIATION = {
+    "Claude": "Clod",
+    "Radar AI-Agent": "Radar Ei Ai Eigent",
+    "KFK": "Cappa Effe Cappa",
+}
+# Lettere al secondo di una lettura normale: fuori da qui il paragrafo si rigenera,
+# perché di solito il modello ha saltato o ripetuto qualcosa.
+RATE_MIN, RATE_MAX = 10.0, 20.0
+
+_tts = None
 
 
 def run(cmd, **kw):
     subprocess.run(cmd, check=True, **kw)
 
 
-def synth(text_path, model, mp3_path):
+def respell(text):
+    for word, spoken in PRONUNCIATION.items():
+        text = re.sub(rf"(?<!\w){re.escape(word)}(?!\w)", spoken, text)
+    return text
+
+
+def pocket_init():
+    global _tts
+    import torch
+    torch.set_num_threads(1)
+    from pocket_tts import TTSModel
+    model = TTSModel.load_model(language=POCKET_LANGUAGE)
+    _tts = model, model.get_state_for_audio_prompt(POCKET_VOICE)
+
+
+def pocket_paragraph(job):
+    """Legge un paragrafo; se il ritmo non torna, riprova e tiene la lettura migliore."""
+    import numpy as np
+    import torch
+    index, text = job
+    model, voice = _tts
+    middle = (RATE_MIN + RATE_MAX) / 2
+    best = None
+    for attempt in range(3):
+        torch.manual_seed(1000 * attempt + index)
+        audio = model.generate_audio(voice, text).numpy()
+        loud = np.flatnonzero(np.abs(audio) > 0.01)
+        if not loud.size:
+            continue
+        margin = int(0.05 * model.sample_rate)
+        audio = audio[max(0, loud[0] - margin):loud[-1] + margin]
+        rate = len(text) / (len(audio) / model.sample_rate)
+        if best is None or abs(rate - middle) < abs(best[0] - middle):
+            best = rate, audio
+        if RATE_MIN <= rate <= RATE_MAX:
+            break
+    if best is None:
+        raise RuntimeError(f"Paragrafo {index + 1}: nessun audio generato")
+    if not RATE_MIN <= best[0] <= RATE_MAX:
+        print(f"ATTENZIONE paragrafo {index + 1}: ritmo insolito "
+              f"({best[0]:.1f} lettere al secondo), da riascoltare", file=sys.stderr)
+    return best[1], model.sample_rate
+
+
+def pocket_wav(text_path, wav):
+    import numpy as np
+    import scipy.io.wavfile
+    with open(text_path, encoding="utf-8") as f:
+        text = respell(f.read())
+    paragraphs = [" ".join(p.split()) for p in re.split(r"\n\s*\n", text) if p.strip()]
+    if not paragraphs:
+        raise SystemExit("Il testo è vuoto")
+    workers = min(4, os.cpu_count() or 1, len(paragraphs))
+    with ProcessPoolExecutor(workers, initializer=pocket_init) as pool:
+        parts = list(pool.map(pocket_paragraph, enumerate(paragraphs)))
+    rate = parts[0][1]
+    pause = np.zeros(int(PARAGRAPH_PAUSE * rate), dtype=np.float32)
+    audio = np.concatenate([x for part, _ in parts for x in (part, pause)])
+    scipy.io.wavfile.write(wav, rate, (np.clip(audio, -1, 1) * 32767).astype(np.int16))
+
+
+def piper_wav(text_path, model, wav):
+    with open(text_path, "rb") as f:
+        run([sys.executable, "-m", "piper", "-m", model, "-f", wav,
+             "--sentence-silence", "0.35"], stdin=f)
+
+
+def synth(text_path, mp3_path, engine, model):
     with tempfile.TemporaryDirectory() as td:
         wav = os.path.join(td, "ep.wav")
-        with open(text_path, "rb") as f:
-            run([sys.executable, "-m", "piper", "-m", model, "-f", wav,
-                 "--sentence-silence", "0.35"], stdin=f)
-        run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1",
-             "-ar", "22050", "-codec:a", "libmp3lame", "-b:a", "64k", mp3_path])
+        if engine == "piper":
+            piper_wav(text_path, model, wav)
+        else:
+            pocket_wav(text_path, wav)
+        run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav,
+             "-af", "loudnorm=I=-16:TP=-1.5", "-ac", "1", "-ar", "44100",
+             "-codec:a", "libmp3lame", "-b:a", "96k", mp3_path])
     dur = float(subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
          "-of", "default=nw=1:nk=1", mp3_path],
@@ -87,16 +182,25 @@ def write_feed(episodes):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--text", required=True)
-    ap.add_argument("--date", required=True, help="AAAA-MM-GG (data di Zurigo)")
-    ap.add_argument("--title", required=True)
-    ap.add_argument("--summary", required=True)
-    ap.add_argument("--model", required=True)
+    ap.add_argument("--date", help="AAAA-MM-GG (data di Zurigo)")
+    ap.add_argument("--title")
+    ap.add_argument("--summary")
+    ap.add_argument("--engine", choices=["pocket", "piper"], default="pocket")
+    ap.add_argument("--model", help="file .onnx, solo con --engine piper")
+    ap.add_argument("--only-audio", metavar="MP3", help="genera solo questo MP3 di prova")
     a = ap.parse_args()
+    if a.engine == "piper" and not a.model:
+        ap.error("--engine piper richiede --model")
+    if a.only_audio:
+        print(f"OK {a.only_audio}: {hms(synth(a.text, a.only_audio, a.engine, a.model))}")
+        return
+    if not (a.date and a.title and a.summary):
+        ap.error("servono --date, --title e --summary")
 
     os.makedirs("episodes", exist_ok=True)
     fname = f"radar-ai-agent_{a.date}.mp3"
     mp3 = os.path.join("episodes", fname)
-    seconds = synth(a.text, a.model, mp3)
+    seconds = synth(a.text, mp3, a.engine, a.model)
 
     db_path = "episodes.json"
     eps = json.load(open(db_path, encoding="utf-8")) if os.path.exists(db_path) else []
