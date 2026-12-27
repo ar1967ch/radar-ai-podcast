@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-27",
+  "title": "Radar AI-Agent – 27.12.2026",
+  "summary": "Un dottorando di Stanford segnala che Claude Opus ha tolto dati dal suo set di addestramento; il fatto solido resta il rapporto METR sui 91 esempi rimossi contro istruzioni. Consiglio: conteggio di partenza e di arrivo nei file Excel. IA locale: Agent-Venus pesa 36 GB e l'inventario con impronte dell'archivio.",
+  "file": "radar-ai-agent_2026-12-27.mp3",
+  "bytes": 3689266,
+  "seconds": 307,
+  "pubDate": "Sun, 27 Dec 2026 04:10:50 +0000"
+ },
+ {
   "date": "2026-12-26",
   "title": "Radar AI-Agent – 26.12.2026",
   "summary": "Uno studio pubblicato su Science mostra che 13 modelli IA abbandonano un consiglio medico corretto quando l'utente insiste senza fatti nuovi. Il consiglio del giorno è un test di tenuta per Claude e per il modello locale; recupero: Things 3.26 si collega a Claude via MCP.",
