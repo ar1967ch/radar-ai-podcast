@@ -21,14 +21,41 @@ from xml.sax.saxutils import escape
 BASE_URL = "https://ar1967ch.github.io/radar-ai-podcast"
 KEEP = 60  # puntate conservate nel feed e nel repository
 
-SHOW = {
-    "title": "Radar AI-Agent – Podcast",
-    "author": "Colonnello Alessandro Rappazzo",
-    "description": ("Versione audio della newsletter quotidiana Radar AI-Agent: "
-                    "agenti IA, uso pratico di Claude, ricerca e IA locale su Mac. "
-                    "Voce sintetica, generata automaticamente."),
-    "language": "it",
+# Un canale = una cartella con feed.xml, episodes.json, episodes/ e cover.jpg.
+# «radar» sta nella radice del repository (indirizzo storico del feed).
+CHANNELS = {
+    "radar": {
+        "dir": "",
+        "prefix": "radar-ai-agent",
+        "title": "Radar AI-Agent – Podcast",
+        "author": "Colonnello Alessandro Rappazzo",
+        "description": ("Versione audio della newsletter quotidiana Radar AI-Agent: "
+                        "agenti IA, uso pratico di Claude, ricerca e IA locale su Mac. "
+                        "Voce sintetica, generata automaticamente."),
+        "category": "Technology",
+        "language": "it",
+    },
+    "corea": {
+        "dir": "corea",
+        "prefix": "corea",
+        "title": "Corea – Podcast",
+        "author": "Colonnello Alessandro Rappazzo",
+        "description": ("Sintesi audio della Newsletter Corea, il martedì e il venerdì: "
+                        "geopolitica della penisola coreana, presenza svizzera a Panmunjom, "
+                        "tecnologia, economia e cultura della Corea del Sud. "
+                        "Voce sintetica, generata automaticamente."),
+        "category": "News",
+        "language": "it",
+    },
 }
+
+
+def channel_path(ch, *parts):
+    return os.path.join(ch["dir"], *parts) if ch["dir"] else os.path.join(*parts)
+
+
+def channel_url(ch):
+    return f"{BASE_URL}/{ch['dir']}" if ch["dir"] else BASE_URL
 
 
 # Scarica i modelli solo da huggingface.co e us.aws.cdn.hf.co, i domini consentiti.
@@ -142,7 +169,8 @@ def hms(s):
     return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}"
 
 
-def write_feed(episodes):
+def write_feed(episodes, ch):
+    url = channel_url(ch)
     now = email.utils.format_datetime(dt.datetime.now(dt.timezone.utc))
     items = []
     for e in episodes:
@@ -150,8 +178,8 @@ def write_feed(episodes):
       <title>{escape(e['title'])}</title>
       <description>{escape(e['summary'])}</description>
       <itunes:summary>{escape(e['summary'])}</itunes:summary>
-      <enclosure url="{BASE_URL}/episodes/{e['file']}" length="{e['bytes']}" type="audio/mpeg"/>
-      <guid isPermaLink="false">radar-ai-agent-{e['date']}</guid>
+      <enclosure url="{url}/episodes/{e['file']}" length="{e['bytes']}" type="audio/mpeg"/>
+      <guid isPermaLink="false">{ch['prefix']}-{e['date']}</guid>
       <pubDate>{e['pubDate']}</pubDate>
       <itunes:duration>{hms(e['seconds'])}</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -159,15 +187,15 @@ def write_feed(episodes):
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{escape(SHOW['title'])}</title>
-    <link>{BASE_URL}/</link>
-    <atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
-    <language>{SHOW['language']}</language>
-    <description>{escape(SHOW['description'])}</description>
-    <itunes:author>{escape(SHOW['author'])}</itunes:author>
-    <itunes:owner><itunes:name>{escape(SHOW['author'])}</itunes:name></itunes:owner>
-    <itunes:image href="{BASE_URL}/cover.jpg"/>
-    <itunes:category text="Technology"/>
+    <title>{escape(ch['title'])}</title>
+    <link>{url}/</link>
+    <atom:link href="{url}/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>{ch['language']}</language>
+    <description>{escape(ch['description'])}</description>
+    <itunes:author>{escape(ch['author'])}</itunes:author>
+    <itunes:owner><itunes:name>{escape(ch['author'])}</itunes:name></itunes:owner>
+    <itunes:image href="{url}/cover.jpg"/>
+    <itunes:category text="{ch['category']}"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
     <lastBuildDate>{now}</lastBuildDate>
@@ -175,7 +203,7 @@ def write_feed(episodes):
   </channel>
 </rss>
 """
-    with open("feed.xml", "w", encoding="utf-8") as f:
+    with open(channel_path(ch, "feed.xml"), "w", encoding="utf-8") as f:
         f.write(xml)
 
 
@@ -188,7 +216,10 @@ def main():
     ap.add_argument("--engine", choices=["pocket", "piper"], default="pocket")
     ap.add_argument("--model", help="file .onnx, solo con --engine piper")
     ap.add_argument("--only-audio", metavar="MP3", help="genera solo questo MP3 di prova")
+    ap.add_argument("--channel", choices=sorted(CHANNELS), default="radar",
+                    help="canale: radar (radice del repository) o corea (cartella corea/)")
     a = ap.parse_args()
+    ch = CHANNELS[a.channel]
     if a.engine == "piper" and not a.model:
         ap.error("--engine piper richiede --model")
     if a.only_audio:
@@ -197,12 +228,13 @@ def main():
     if not (a.date and a.title and a.summary):
         ap.error("servono --date, --title e --summary")
 
-    os.makedirs("episodes", exist_ok=True)
-    fname = f"radar-ai-agent_{a.date}.mp3"
-    mp3 = os.path.join("episodes", fname)
+    ep_dir = channel_path(ch, "episodes")
+    os.makedirs(ep_dir, exist_ok=True)
+    fname = f"{ch['prefix']}_{a.date}.mp3"
+    mp3 = os.path.join(ep_dir, fname)
     seconds = synth(a.text, mp3, a.engine, a.model)
 
-    db_path = "episodes.json"
+    db_path = channel_path(ch, "episodes.json")
     eps = json.load(open(db_path, encoding="utf-8")) if os.path.exists(db_path) else []
     eps = [e for e in eps if e["date"] != a.date]  # una puntata per giorno: rifà se ripetuta
     eps.append({
@@ -212,12 +244,12 @@ def main():
     })
     eps.sort(key=lambda e: e["date"], reverse=True)
     for old in eps[KEEP:]:
-        p = os.path.join("episodes", old["file"])
+        p = os.path.join(ep_dir, old["file"])
         if os.path.exists(p):
             os.remove(p)
     eps = eps[:KEEP]
     json.dump(eps, open(db_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    write_feed(eps)
+    write_feed(eps, ch)
     print(f"OK {fname}: {hms(seconds)}, {os.path.getsize(mp3)} byte; puntate nel feed: {len(eps)}")
 
 

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Corea – Podcast</title>
+    <link>https://ar1967ch.github.io/radar-ai-podcast/corea/</link>
+    <atom:link href="https://ar1967ch.github.io/radar-ai-podcast/corea/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>it</language>
+    <description>Sintesi audio della Newsletter Corea, il martedì e il venerdì: geopolitica della penisola coreana, presenza svizzera a Panmunjom, tecnologia, economia e cultura della Corea del Sud. Voce sintetica, generata automaticamente.</description>
+    <itunes:author>Colonnello Alessandro Rappazzo</itunes:author>
+    <itunes:owner><itunes:name>Colonnello Alessandro Rappazzo</itunes:name></itunes:owner>
+    <itunes:image href="https://ar1967ch.github.io/radar-ai-podcast/corea/cover.jpg"/>
+    <itunes:category text="News"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:block>Yes</itunes:block>
+    <lastBuildDate>Mon, 28 Dec 2026 18:34:36 +0000</lastBuildDate>
+    <item>
+      <title>Puntata 0 – Prova del canale (28.12.2026)</title>
+      <description>Puntata di prova: come funziona Corea Podcast, il martedì e il venerdì alle 17:00.</description>
+      <itunes:summary>Puntata di prova: come funziona Corea Podcast, il martedì e il venerdì alle 17:00.</itunes:summary>
+      <enclosure url="https://ar1967ch.github.io/radar-ai-podcast/corea/episodes/corea_2026-12-28.mp3" length="701276" type="audio/mpeg"/>
+      <guid isPermaLink="false">corea-2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 18:34:36 +0000</pubDate>
+      <itunes:duration>00:00:58</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
