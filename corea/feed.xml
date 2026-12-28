@@ -12,15 +12,15 @@
     <itunes:category text="News"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
-    <lastBuildDate>Mon, 28 Dec 2026 18:34:36 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 19:03:37 +0000</lastBuildDate>
     <item>
-      <title>Puntata 0 – Prova del canale (28.12.2026)</title>
-      <description>Puntata di prova: come funziona Corea Podcast, il martedì e il venerdì alle 17:00.</description>
-      <itunes:summary>Puntata di prova: come funziona Corea Podcast, il martedì e il venerdì alle 17:00.</itunes:summary>
-      <enclosure url="https://ar1967ch.github.io/radar-ai-podcast/corea/episodes/corea_2026-12-28.mp3" length="701276" type="audio/mpeg"/>
+      <title>Corea Podcast – 28.12.2026</title>
+      <description>Il presidente Lee Jae Myung annuncia l'avvio della costruzione del primo sottomarino sudcoreano a propulsione nucleare e insiste sulla difesa autonoma. La Corea del Nord celebra il Giorno della Costituzione ribadendo lo status nucleare, senza lanci missilistici. SK hynix avvia in anticipo la produzione di massa della nuova memoria per l'intelligenza artificiale.</description>
+      <itunes:summary>Il presidente Lee Jae Myung annuncia l'avvio della costruzione del primo sottomarino sudcoreano a propulsione nucleare e insiste sulla difesa autonoma. La Corea del Nord celebra il Giorno della Costituzione ribadendo lo status nucleare, senza lanci missilistici. SK hynix avvia in anticipo la produzione di massa della nuova memoria per l'intelligenza artificiale.</itunes:summary>
+      <enclosure url="https://ar1967ch.github.io/radar-ai-podcast/corea/episodes/corea_2026-12-28.mp3" length="10542334" type="audio/mpeg"/>
       <guid isPermaLink="false">corea-2026-12-28</guid>
-      <pubDate>Mon, 28 Dec 2026 18:34:36 +0000</pubDate>
-      <itunes:duration>00:00:58</itunes:duration>
+      <pubDate>Mon, 28 Dec 2026 19:03:37 +0000</pubDate>
+      <itunes:duration>00:14:38</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
