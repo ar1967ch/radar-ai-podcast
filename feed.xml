@@ -12,7 +12,17 @@
     <itunes:category text="Technology"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
-    <lastBuildDate>Mon, 28 Dec 2026 04:08:05 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 04:07:45 +0000</lastBuildDate>
+    <item>
+      <title>Radar AI-Agent – 29.12.2026</title>
+      <description>Anthropic ha confermato e rimosso un test antifrode nascosto in Claude Desktop, attivo dal 15 al 27 dicembre su meno del 10% degli account personali, anche su Mac. Mistral ha comunicato un'intrusione in alcune sandbox cloud di Vibe. Per la tesi: una regola d'astensione esplicita conserva il dubbio quando l'IA codifica interviste.</description>
+      <itunes:summary>Anthropic ha confermato e rimosso un test antifrode nascosto in Claude Desktop, attivo dal 15 al 27 dicembre su meno del 10% degli account personali, anche su Mac. Mistral ha comunicato un'intrusione in alcune sandbox cloud di Vibe. Per la tesi: una regola d'astensione esplicita conserva il dubbio quando l'IA codifica interviste.</itunes:summary>
+      <enclosure url="https://ar1967ch.github.io/radar-ai-podcast/episodes/radar-ai-agent_2026-12-29.mp3" length="4824652" type="audio/mpeg"/>
+      <guid isPermaLink="false">radar-ai-agent-2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 04:07:45 +0000</pubDate>
+      <itunes:duration>00:06:42</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Radar AI-Agent – 28.12.2026</title>
       <description>Un incidente del 27.12 può aver danneggiato file nelle sessioni cloud di Claude Code sul web e Cowork usate tra le 11:40 e le 12:30: da controllare. Uno studio mostra che gli agenti reggono male i requisiti che cambiano; consiglio: un registro dei requisiti prima di rivedere un deck. Per il KFK, un'indagine slovena: persone pronte all'IA, istituzione no.</description>
