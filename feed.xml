@@ -12,7 +12,17 @@
     <itunes:category text="Technology"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
-    <lastBuildDate>Wed, 30 Dec 2026 04:07:31 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 04:09:11 +0000</lastBuildDate>
+    <item>
+      <title>Radar AI-Agent – 31.12.2026</title>
+      <description>Anthropic ammette che il test antifrode di Claude Desktop era più ampio del necessario e conferma un test simile nelle app mobili; Google denuncia il furto di codice Gemini e, secondo Reuters, anche Anthropic ha respinto tentativi simili. Tappa IA locale: un test bilingue per scegliere il modello di embedding dell'archivio.</description>
+      <itunes:summary>Anthropic ammette che il test antifrode di Claude Desktop era più ampio del necessario e conferma un test simile nelle app mobili; Google denuncia il furto di codice Gemini e, secondo Reuters, anche Anthropic ha respinto tentativi simili. Tappa IA locale: un test bilingue per scegliere il modello di embedding dell'archivio.</itunes:summary>
+      <enclosure url="https://ar1967ch.github.io/radar-ai-podcast/episodes/radar-ai-agent_2026-12-31.mp3" length="4480776" type="audio/mpeg"/>
+      <guid isPermaLink="false">radar-ai-agent-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 04:09:11 +0000</pubDate>
+      <itunes:duration>00:06:13</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Radar AI-Agent – 30.12.2026</title>
       <description>Anthropic ha mostrato che nei team di agenti Claude le istruzioni precise funzionano meglio degli incentivi. Un preprint su mille episodi ad alto rischio trova metà delle decisioni d'azione prese senza verifiche: da qui il consiglio di un set di verifica nelle attività pianificate. Per l'IA locale: OCR mirato sui PDF scansionati dell'archivio.</description>

@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-31",
+  "title": "Radar AI-Agent – 31.12.2026",
+  "summary": "Anthropic ammette che il test antifrode di Claude Desktop era più ampio del necessario e conferma un test simile nelle app mobili; Google denuncia il furto di codice Gemini e, secondo Reuters, anche Anthropic ha respinto tentativi simili. Tappa IA locale: un test bilingue per scegliere il modello di embedding dell'archivio.",
+  "file": "radar-ai-agent_2026-12-31.mp3",
+  "bytes": 4480776,
+  "seconds": 373,
+  "pubDate": "Thu, 31 Dec 2026 04:09:11 +0000"
+ },
+ {
   "date": "2026-12-30",
   "title": "Radar AI-Agent – 30.12.2026",
   "summary": "Anthropic ha mostrato che nei team di agenti Claude le istruzioni precise funzionano meglio degli incentivi. Un preprint su mille episodi ad alto rischio trova metà delle decisioni d'azione prese senza verifiche: da qui il consiglio di un set di verifica nelle attività pianificate. Per l'IA locale: OCR mirato sui PDF scansionati dell'archivio.",
