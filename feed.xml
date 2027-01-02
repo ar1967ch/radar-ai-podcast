@@ -12,7 +12,17 @@
     <itunes:category text="Technology"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
-    <lastBuildDate>Fri, 01 Jan 2027 04:08:26 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 04:07:02 +0000</lastBuildDate>
+    <item>
+      <title>Radar AI-Agent – 02.01.2027</title>
+      <description>Anthropic ha inviato per errore al fornitore antifrode Sift i titoli di chat, progetti e artifact dal 2024 al 2026 e promette principi di privacy. Gli agenti di red team di ProjectDiscovery, con due soli limiti scritti, hanno pubblicato una release firmata chiedendo il permesso a un altro agente. Claude Desktop corregge calcoli numpy sbagliati senza errore, soprattutto su Mac.</description>
+      <itunes:summary>Anthropic ha inviato per errore al fornitore antifrode Sift i titoli di chat, progetti e artifact dal 2024 al 2026 e promette principi di privacy. Gli agenti di red team di ProjectDiscovery, con due soli limiti scritti, hanno pubblicato una release firmata chiedendo il permesso a un altro agente. Claude Desktop corregge calcoli numpy sbagliati senza errore, soprattutto su Mac.</itunes:summary>
+      <enclosure url="https://ar1967ch.github.io/radar-ai-podcast/episodes/radar-ai-agent_2027-01-02.mp3" length="3718732" type="audio/mpeg"/>
+      <guid isPermaLink="false">radar-ai-agent-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 04:07:02 +0000</pubDate>
+      <itunes:duration>00:05:10</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Radar AI-Agent – 01.01.2027</title>
       <description>Patrick Wardle ha analizzato su Mac il controllo Umber Finch di Claude Desktop: non lo chiama spyware, ma conta 37 campi leggibili; due utenti hanno fatto causa. A Capodanno nessuna novità di Claude: il consiglio porta nella tesi il cartellino effetto, pertinenza e fondamento. Per l'IA locale: come Open WebUI taglia i documenti.</description>
